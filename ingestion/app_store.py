@@ -5,7 +5,7 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
-APP_ID = "310633997"  # WhatsApp
+APP_IDS = ["310633997","1489334252","585027354"] # WhatsApp
 COUNTRY = "ca"
 
 
@@ -15,17 +15,19 @@ def fetch(url):
 
 
 def main():
-    url = f"https://itunes.apple.com/lookup?id={APP_ID}&country={COUNTRY}"
+
+  for appid in APP_IDS:   
+    url = f"https://itunes.apple.com/lookup?id={appid}&country={COUNTRY}"
     data = fetch(url)
 
     if data["resultCount"] == 0:
-        raise SystemExit(f"No app found for ID {APP_ID}")
+        raise SystemExit(f"No app found for ID {appid}")
 
     app = data["results"][0]
     now = datetime.now(timezone.utc)
 
     record = {
-        "app_id": APP_ID,
+        "app_id": appid,
         "country": COUNTRY,
         "name": app["trackName"],
         "rating": app.get("averageUserRating"),
@@ -36,7 +38,7 @@ def main():
 
     folder = Path("data/raw")
     folder.mkdir(parents=True, exist_ok=True)
-    path = folder / f"appstore_{APP_ID}_{now.date().isoformat()}.json"
+    path = folder / f"appstore_{appid}_{now.date().isoformat()}.json"
     path.write_text(json.dumps(record, indent=2, ensure_ascii=False), encoding="utf-8")
 
     print(f"Saved {path}")
