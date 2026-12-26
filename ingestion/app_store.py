@@ -1,7 +1,4 @@
-import json
-import urllib.request
 
-"""Fetch App Store details for one app and save them as JSON."""
 
 import json
 import urllib.request
